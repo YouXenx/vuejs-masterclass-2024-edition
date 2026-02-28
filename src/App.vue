@@ -1,5 +1,10 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { supabase } from '@/lib/supabaseClient'
+console.log('Supabase Client:', supabase)
+</script>
 
 <template>
-  <h1>Welcome to Pulse!</h1>
+  <main>
+    <RouterView />
+  </main>
 </template>
