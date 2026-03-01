@@ -1,4 +1,18 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { supabase } from '../lib/supabaseClient'
+
+const getProjects = async () => {
+  const { data, error } = await supabase.from('projects').select('*')
+
+  if (error) {
+    console.error('Error fetching projects:', error)
+  } else {
+    console.log('Projects:', data)
+  }
+}
+
+getProjects()
+</script>
 
 <template>
   <div>
